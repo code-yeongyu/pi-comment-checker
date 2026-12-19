@@ -103,6 +103,8 @@ Shows binary availability and setup guidance.
 
 ## Development
 
+Use Bun 1.5.0 for development. `bun run check` runs TypeScript 7.1.2 (`tsc --noEmit`), Bun's built-in type-aware lint and format checks, and the rule fixtures in `test/lint.fixtures.ts`. `bun run lint:fix` applies fixes to TypeScript under `src/` and `test/`. The extension and the npm consumer tests still run on Node.
+
 ```bash
 bun install
 bun run test
@@ -124,7 +126,7 @@ npm test
 - `main` is protected by `.github/branch-ruleset.json`.
 - CI runs Bun 1.5.0 with Node 22 and 24 on Ubuntu and macOS, plus an npm-consumer job.
 - Releases are GitHub Releases tagged as `v<semver>`.
-- Publishing runs from the `publish` workflow after a GitHub Release is published.
+- The `publish` workflow runs on a published GitHub Release or a manual dispatch. It checks the package and skips npm publication when no publishing token is configured. `npm pack --dry-run` checks package contents only.
 
 ## Origin
 
