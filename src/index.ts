@@ -1,4 +1,5 @@
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
+
 import { type CommentCheckerRunResult, resolveCommentCheckerBinary, runCommentChecker } from "./cli.js";
 import {
 	type CommentCheckerHookInput,
@@ -55,7 +56,7 @@ export default function commentCheckerExtension(pi: ExtensionAPI): void {
 				ctx.ui.notify?.("comment-checker binary missing; reinstall/reload the extension package.", "warning");
 				return;
 			}
-			syncCommentCheckerWidget(ctx.ui.setWidget, state);
+			syncCommentCheckerWidget(ctx.ui.setWidget.bind(ctx.ui), state);
 			ctx.ui.notify?.("comment-checker binary is available.", "info");
 		},
 	});

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { extractCommentCheckRequests, isToolFailureOutput, type ToolResultLike, toHookInput } from "../src/core.js";
 
 describe("extractCommentCheckRequests", () => {

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import {
 	MAX_PROCESS_OUTPUT_BYTES,
 	PROCESS_TIMEOUT_MS,
@@ -30,7 +31,7 @@ describe("runCommentChecker", () => {
 		// when
 		const result = await spawnProcess(
 			process.execPath,
-			["-e", "process.stderr.write('x'.repeat(40)); process.exit(2);"],
+			["-e", "require('node:fs').writeSync(2, 'x'.repeat(40)); process.exitCode = 2;"],
 			"",
 			maxOutputBytes,
 		);
@@ -48,7 +49,7 @@ describe("runCommentChecker", () => {
 		// when
 		const result = await spawnProcess(
 			process.execPath,
-			["-e", "process.stderr.write('🙂'); process.exit(2);"],
+			["-e", "require('node:fs').writeSync(2, '🙂'); process.exitCode = 2;"],
 			"",
 			maxOutputBytes,
 		);
@@ -85,7 +86,7 @@ describe("runCommentChecker", () => {
 		// when
 		const result = await spawnProcess(
 			process.execPath,
-			["-e", "process.stderr.write('x'.repeat(512)); setInterval(() => {}, 1000);"],
+			["-e", "require('node:fs').writeSync(2, 'x'.repeat(512)); setInterval(() => {}, 1000);"],
 			"",
 			maxOutputBytes,
 			processTimeoutMs,

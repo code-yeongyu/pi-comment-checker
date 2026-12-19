@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { COMMENT_CHECKER_WIDGET_KEY, type CommentCheckerUiState, getCommentCheckerWidgetLines } from "../src/ui.ts";
 
 describe("getCommentCheckerWidgetLines", () => {
