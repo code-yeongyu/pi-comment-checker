@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import type { CommentCheckerHookInput, ToolResultLike } from "../src/core.ts";
 import { createCommentCheckerToolResultHandler, type ExtensionContextLike } from "../src/index.ts";
 

@@ -15,7 +15,7 @@ Conventions for human contributors and AI agents working on this repository.
 - `bun install` — install dependencies (primary toolchain).
 - `bun run test` — run vitest once.
 - `bun run typecheck` — strict TypeScript check.
-- `bun run check` — type check + biome.
+- `bun run check` — type check + Bun lint/fmt.
 - `npm ci && npm test` — consumer install + test (npm lockfile).
 - `npm pack --dry-run` — release package smoke test.
 - `pi -e ./src/index.ts` — load the extension into a local pi session for manual smoke testing.

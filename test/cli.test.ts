@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import {
 	MAX_PROCESS_OUTPUT_BYTES,
 	PROCESS_TIMEOUT_MS,
